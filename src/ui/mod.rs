@@ -515,8 +515,7 @@ mod tests {
             .backend()
             .buffer()
             .cell((x, y))
-            .map(|cell| cell.symbol().to_owned())
-            .unwrap_or_default()
+            .map_or_default(|cell| cell.symbol().to_owned())
     }
 
     fn row(terminal: &Terminal<TestBackend>, y: u16, width: u16) -> String {
