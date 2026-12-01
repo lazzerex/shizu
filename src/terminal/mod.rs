@@ -514,7 +514,7 @@ mod tests {
 
         parser.process(b"\x1b[?25l");
 
-        assert!(parser.callbacks_mut().take().is_empty());
+        assert_eq!(parser.callbacks_mut().take(), Vec::<u8>::new());
     }
 
     #[test]
